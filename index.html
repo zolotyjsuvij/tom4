@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Хроніки Золотого Сувою · Том 4 — Освітній портал і Тренажер</title>
+  <title>Хроніки Золотого Сувою · Том 4 — Освітній портал і Тренажер (v2.0)</title>
   <style>
     :root {
       --emerald: #1E4D3B;
       --emerald-dark: #143629;
-      --emerald-light: #2A6850;
       --bronze: #9E6B1E;
       --gold: #C99A4B;
       --parchment: #FDF8EC;
@@ -24,196 +23,62 @@
       --err-text: #8B1E1E;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--parchment);
-      color: var(--ink);
-      line-height: 1.55;
-    }
-    header {
-      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
-      color: var(--parchment);
-      padding: 18px 20px;
-      border-bottom: 4px solid var(--gold);
-    }
-    .header-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--parchment); color: var(--ink); line-height: 1.55; }
+    header { background: linear-gradient(135deg, var(--emerald-dark), var(--emerald)); color: var(--parchment); padding: 18px 20px; border-bottom: 4px solid var(--gold); }
+    .header-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .brand h1 { margin: 0; font-size: 1.45rem; }
     .brand small { color: #F5D590; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; }
     .role-switcher { display: flex; gap: 8px; flex-wrap: wrap; }
-    .role-pill {
-      font-family: Georgia, serif;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      background: transparent;
-      color: var(--parchment);
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 700;
-      transition: 0.2s;
-    }
-    .role-pill:hover, .role-pill.active {
-      background: var(--gold);
-      color: var(--emerald-dark);
-    }
-    .container { max-width: 1040px; margin: 24px auto; padding: 0 16px 60px; }
+    .role-pill { font-family: Georgia, serif; padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--gold); background: transparent; color: var(--parchment); cursor: pointer; font-size: 0.85rem; font-weight: 700; }
+    .role-pill:hover, .role-pill.active { background: var(--gold); color: var(--emerald-dark); }
+    .container { max-width: 1080px; margin: 24px auto; padding: 0 16px 60px; }
     .screen { display: none; }
     .screen.active { display: block; }
-    .card {
-      background: var(--white);
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 20px 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 3px 10px rgba(30, 77, 59, 0.07);
-    }
+    .card { background: var(--white); border: 1.5px solid var(--gold); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 3px 10px rgba(30, 77, 59, 0.07); }
     .card h2, .card h3 { color: var(--emerald); margin-top: 0; }
-    .badge {
-      display: inline-block;
-      background: var(--mint);
-      color: var(--emerald);
-      border: 1px solid var(--gold);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
+    .badge { display: inline-block; background: var(--mint); color: var(--emerald); border: 1px solid var(--gold); font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .portal-card {
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .portal-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(30, 77, 59, 0.14); }
-    .btn {
-      font-family: Georgia, serif;
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: 1.5px solid var(--gold);
-      background: var(--bronze);
-      color: var(--white);
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.92rem;
-      transition: 0.15s;
-    }
-    .btn:hover { background: #7D5313; }
+    .portal-card { text-align: center; cursor: pointer; transition: transform 0.15s; }
+    .portal-card:hover { transform: translateY(-3px); }
+    .btn { font-family: Georgia, serif; padding: 10px 16px; border-radius: 8px; border: 1.5px solid var(--gold); background: var(--bronze); color: var(--white); font-weight: 700; cursor: pointer; font-size: 0.9rem; }
     .btn-emerald { background: var(--emerald); }
-    .btn-emerald:hover { background: var(--emerald-dark); }
     .btn-outline { background: var(--white); color: var(--emerald); }
-    .btn-outline:hover { background: var(--mint); }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      font-family: Georgia, serif;
-      padding: 9px 14px;
-      border: 1.5px solid var(--gold);
-      background: var(--white);
-      color: var(--emerald);
-      font-weight: 700;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.88rem;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { font-family: Georgia, serif; padding: 9px 14px; border: 1.5px solid var(--gold); background: var(--white); color: var(--emerald); font-weight: 700; border-radius: 8px; cursor: pointer; font-size: 0.88rem; }
     .tab-btn.active { background: var(--emerald); color: var(--parchment); }
     .subpanel { display: none; }
     .subpanel.active { display: block; }
-    .opt-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      font-family: Georgia, serif;
-      padding: 11px 14px;
-      margin-top: 8px;
-      border: 1.5px solid #D4C39A;
-      border-radius: 8px;
-      background: var(--parchment);
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 0.94rem;
-    }
-    .opt-btn:hover:not(:disabled) { background: var(--mint); border-color: var(--emerald); }
+    .opt-btn { display: block; width: 100%; text-align: left; font-family: Georgia, serif; padding: 11px 14px; margin-top: 8px; border: 1.5px solid #D4C39A; border-radius: 8px; background: var(--parchment); color: var(--ink); cursor: pointer; font-size: 0.94rem; }
     .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
     .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
-    .feedback {
-      margin-top: 10px;
-      padding: 11px 14px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      display: none;
-    }
+    .feedback { margin-top: 10px; padding: 11px 14px; border-radius: 8px; font-size: 0.92rem; display: none; }
     .feedback.show { display: block; }
     .feedback.ok { background: var(--ok-bg); color: var(--ok-text); border-left: 4px solid var(--ok-border); }
     .feedback.err { background: var(--err-bg); color: var(--err-text); border-left: 4px solid var(--err-border); }
-    input, select, textarea {
-      font-family: Georgia, serif;
-      padding: 9px 11px;
-      border: 1.5px solid #C9B78F;
-      border-radius: 8px;
-      background: var(--parchment);
-      font-size: 0.93rem;
-      width: 100%;
-    }
+    input, select, textarea { font-family: Georgia, serif; padding: 9px 11px; border: 1.5px solid #C9B78F; border-radius: 8px; background: var(--parchment); font-size: 0.93rem; width: 100%; }
     label { display: block; font-weight: 700; color: var(--emerald); margin-bottom: 4px; font-size: 0.88rem; }
-    .stat-bar {
-      background: var(--emerald);
-      color: var(--parchment);
-      padding: 12px 18px;
-      border-radius: 10px;
-      border: 2px solid var(--gold);
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .stat-bar { background: var(--emerald); color: var(--parchment); padding: 12px 18px; border-radius: 10px; border: 2px solid var(--gold); margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .stat-bar strong { color: #F5D590; }
     .chat-box { background: #F7F4EC; border: 1.5px solid var(--gold); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
     .chat-bubble { background: var(--white); border-left: 4px solid var(--bronze); padding: 10px 14px; border-radius: 8px; margin-bottom: 10px; }
-    .projector-mode { font-size: 1.18rem; }
     .step-box { background: var(--mint); border-left: 5px solid var(--emerald); padding: 12px 16px; border-radius: 8px; margin-top: 10px; }
-    .timer-display { font-size: 1.6rem; font-weight: 700; color: #F5D590; }
-    .link-row {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      padding: 8px 10px; border-bottom: 1px solid #E5D9BD; font-size: 0.88rem;
-    }
-    .cert-preview {
-      border: 6px double var(--gold);
-      background: var(--parchment);
-      padding: 28px;
-      text-align: center;
-      border-radius: 10px;
-      margin-top: 14px;
-    }
+    .timer-display { font-size: 1.5rem; font-weight: 700; color: #F5D590; }
+    .link-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #E5D9BD; font-size: 0.88rem; }
+    .cert-preview { border: 6px double var(--gold); background: var(--parchment); padding: 28px; text-align: center; border-radius: 10px; margin-top: 14px; }
     .muted { color: var(--muted); font-size: 0.86rem; }
-    @media print {
-      header, .no-print, .tabs, .role-switcher, .stat-bar { display: none !important; }
-      body { background: #fff; }
-      .card { border: 1px solid #333; box-shadow: none; }
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid #D4C39A; padding: 8px 10px; text-align: left; }
+    th { background: var(--mint); color: var(--emerald); }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: var(--emerald-dark); color: #F5D590; border: 2px solid var(--gold); padding: 10px 16px; border-radius: 10px; display: none; z-index: 999; }
+    @media print { header, .no-print, .tabs, .role-switcher, .stat-bar, .toast { display: none !important; } body { background: #fff; } .card { border: 1px solid #333; box-shadow: none; } }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <div class="brand">
-        <small>Освітня екосистема «Хроніки Золотого Сувою» · Том 4</small>
+        <small>Освітня екосистема «Хроніки Золотого Сувою» · Том 4 · v2.0</small>
         <h1>Арена Довіри та Права</h1>
       </div>
       <div class="role-switcher">
@@ -226,65 +91,65 @@
   </header>
 
   <div class="container">
-    <!-- ==================== HOME PORTAL ==================== -->
+    <!-- HOME -->
     <section id="screen-home" class="screen active">
       <div class="card" style="text-align:center;">
-        <span class="badge">Єдиний портал входу за QR-кодом</span>
+        <span class="badge">Єдиний портал входу за QR-кодом · v2.0</span>
         <h2>Оберіть свою роль у світі Золотого Сувою</h2>
-        <p class="muted">Представництво, Довіреність, Трасти, Зберігання, Ескроу, Договори приєднання та Цифрові активи (ЦКУ № 435-IV · Common Law / Equity)</p>
+        <p class="muted">Представництво, Довіреність, Трасти, Зберігання, Ескроу, Договори приєднання та Цифрові активи</p>
       </div>
       <div class="grid-3">
         <div class="card portal-card" onclick="showScreen('student')">
           <span class="badge">9–11 та 12–16+ років</span>
           <h3>Я — Юний Експерт (Учень)</h3>
-          <p>Справа місяця, Крос-тренажер, Симулятор чат-пасток, Конструктор застережень та іменний Сертифікат.</p>
+          <p>Справа місяця, Крос-тренажер, Крос-залік (10 питань), Чат-пастки, Конструктор застережень і Сертифікат.</p>
           <button class="btn btn-emerald">Увійти як Учень</button>
         </div>
         <div class="card portal-card" onclick="showScreen('parent')">
           <span class="badge">Сімейний простір</span>
           <h3>Я — Батько / Мати</h3>
-          <p>Вечірні сімейні кейси за вечерею, підказки зі статтями ЦКУ та перегляд прогресу дитини.</p>
+          <p>Вечірні кейси, підказки зі статтями ЦКУ та перегляд прогресу дитини.</p>
           <button class="btn">Увійти як Батьки</button>
         </div>
         <div class="card portal-card" onclick="showScreen('teacher')">
           <span class="badge">Для шкіл і ліцеїв</span>
           <h3>Я — Вчитель / Наставник</h3>
-          <p>Простір класів, режим «Екран класу» для проєктора, генератор унікальних посилань без повторів і здача в Google Таблицю.</p>
+          <p>32-тижневий план, «Екран класу», генератор посилань без повторів, експорт CSV/JSON та Google Таблиця.</p>
           <button class="btn btn-emerald">Кабінет Вчителя</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== STUDENT ASSIGNMENT MODE (VIA TEACHER URL) ==================== -->
+    <!-- ASSIGNMENT -->
     <section id="screen-assign" class="screen">
       <div class="stat-bar">
-        <div>Індивідуальне завдання · Клас: <strong id="assign-class"></strong> · Варіант (seed): <strong id="assign-seed"></strong></div>
+        <div>Індивідуальне завдання · Клас: <strong id="assign-class"></strong> · Код: <strong id="assign-seed"></strong></div>
         <div>Результат: <strong id="assign-score">0</strong> / <strong id="assign-total">5</strong></div>
       </div>
       <div class="card">
         <span class="badge">Унікальний варіант без повторів</span>
-        <h2 id="assign-title">Індивідуальний залік учня</h2>
+        <h2>Індивідуальний залік учня</h2>
         <div class="grid-2" style="margin-bottom:12px;">
           <div>
             <label for="assign-name">Прізвище та ім'я учня</label>
             <input id="assign-name" placeholder="Введи своє ім'я та прізвище" />
           </div>
           <div>
-            <label>Статус збереження</label>
-            <p class="muted" id="assign-save-status" style="margin:8px 0 0;">Прогрес автоматично зберігається у браузері.</p>
+            <label>Збереження</label>
+            <p class="muted" style="margin:8px 0 0;">Відповіді автоматично зберігаються у браузері.</p>
           </div>
         </div>
         <div id="assign-questions"></div>
         <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-emerald" onclick="submitAssignment()">Надіслати результат вчителю</button>
           <button class="btn btn-outline" onclick="copyAssignmentReport()">Скопіювати протокол</button>
-          <button class="btn btn-outline" onclick="exitAssignmentMode()">Перейти на головну</button>
+          <button class="btn btn-outline" onclick="exitAssignmentMode()">На головну</button>
         </div>
         <div id="assign-submit-msg" class="feedback"></div>
       </div>
     </section>
 
-    <!-- ==================== STUDENT SCREEN ==================== -->
+    <!-- STUDENT -->
     <section id="screen-student" class="screen">
       <div class="stat-bar">
         <div>
@@ -294,81 +159,66 @@
             <option value="12-16">12–16+ років (Магістр)</option>
           </select>
         </div>
-        <div>Твої бали: <strong id="student-points">0</strong> · Вирішено справ: <strong id="student-solved">0</strong></div>
+        <div>Бали: <strong id="student-points">0</strong> · Вирішено: <strong id="student-solved">0</strong></div>
         <button class="btn" style="padding:6px 12px; font-size:0.82rem;" onclick="resetStudentProgress()">Скинути прогрес</button>
       </div>
-
       <div class="tabs">
         <button class="tab-btn active" onclick="switchSub('st-month', this, 'screen-student')">Справа місяця</button>
-        <button class="tab-btn" onclick="switchSub('st-mix', this, 'screen-student')">Крос-тренажер (Мікс)</button>
-        <button class="tab-btn" onclick="switchSub('st-chat', this, 'screen-student')">Симулятор переговорів</button>
-        <button class="tab-btn" onclick="switchSub('st-clause', this, 'screen-student')">Конструктор застережень</button>
-        <button class="tab-btn" onclick="switchSub('st-cert', this, 'screen-student')">Сертифікат Експерта</button>
+        <button class="tab-btn" onclick="switchSub('st-mix', this, 'screen-student')">Крос-тренажер</button>
+        <button class="tab-btn" onclick="switchSub('st-exam', this, 'screen-student')">Крос-залік (10)</button>
+        <button class="tab-btn" onclick="switchSub('st-chat', this, 'screen-student')">Чат-пастки</button>
+        <button class="tab-btn" onclick="switchSub('st-clause', this, 'screen-student')">Застереження</button>
+        <button class="tab-btn" onclick="switchSub('st-cert', this, 'screen-student')">Сертифікат</button>
       </div>
-
       <div id="st-month" class="subpanel active"></div>
       <div id="st-mix" class="subpanel"></div>
+      <div id="st-exam" class="subpanel"></div>
       <div id="st-chat" class="subpanel"></div>
       <div id="st-clause" class="subpanel"></div>
       <div id="st-cert" class="subpanel">
         <div class="card">
           <span class="badge">Іменна нагорода</span>
-          <h2>Генератор Сертифіката Експерта Золотого Сувою</h2>
+          <h2>Генератор Сертифіката Експерта</h2>
           <div class="grid-2">
-            <div>
-              <label for="cert-name">Твоє ім'я та прізвище</label>
-              <input id="cert-name" placeholder="Наприклад: Софія Коваленко" oninput="renderCert()" />
-            </div>
-            <div>
-              <label for="cert-city">Клас або місто (необов'язково)</label>
-              <input id="cert-city" placeholder="Наприклад: 7-А клас, м. Київ" oninput="renderCert()" />
-            </div>
+            <div><label for="cert-name">Ім'я та прізвище</label><input id="cert-name" oninput="renderCert()" /></div>
+            <div><label for="cert-city">Клас або місто</label><input id="cert-city" oninput="renderCert()" /></div>
           </div>
           <div class="cert-preview" id="cert-box"></div>
           <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
-            <button class="btn btn-emerald" onclick="window.print()">Роздрукувати / Зберегти PDF</button>
-            <button class="btn" onclick="sendProgressEmail()">Надіслати прогрес на пошту батькам</button>
+            <button class="btn btn-emerald" onclick="window.print()">Друк / PDF</button>
+            <button class="btn" onclick="sendProgressEmail()">Надіслати прогрес батькам</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PARENT SCREEN ==================== -->
+    <!-- PARENT -->
     <section id="screen-parent" class="screen">
       <div id="parent-gate" class="card">
         <span class="badge">Батьківський фільтр</span>
         <h2>Вхід до Сімейного простору</h2>
-        <p>Введіть кодове слово з книги (для тестування підійде слово <strong>сувій</strong> або <strong>довіра</strong>):</p>
+        <p>Кодове слово з книги (для тесту: <strong>сувій</strong> або <strong>довіра</strong>):</p>
         <div style="max-width:340px; display:flex; gap:8px;">
-          <input id="parent-code" placeholder="Введіть кодове слово" />
+          <input id="parent-code" placeholder="Кодове слово" />
           <button class="btn btn-emerald" onclick="unlockParent()">Увійти</button>
         </div>
         <div id="parent-gate-msg" class="feedback"></div>
       </div>
-
       <div id="parent-content" style="display:none;">
-        <div class="card">
-          <span class="badge">Звіт із цього пристрою</span>
-          <h2>Прогрес вашої дитини</h2>
-          <p id="parent-progress-summary"></p>
-        </div>
-        <div class="card">
-          <span class="badge">Сімейний практикум</span>
-          <h2>Вечірні кейси для розмови за вечерею (5 хвилин)</h2>
-          <div id="parent-cases-list"></div>
-        </div>
+        <div class="card"><h2>Прогрес дитини</h2><p id="parent-progress-summary"></p></div>
+        <div class="card"><h2>Вечірні кейси</h2><div id="parent-cases-list"></div></div>
       </div>
     </section>
 
-    <!-- ==================== TEACHER SCREEN ==================== -->
+    <!-- TEACHER -->
     <section id="screen-teacher" class="screen">
       <div class="tabs no-print">
-        <button class="tab-btn active" onclick="switchSub('t-projector', this, 'screen-teacher')">1. Режим «Екран класу»</button>
-        <button class="tab-btn" onclick="switchSub('t-generator', this, 'screen-teacher')">2. Генератор посилань без повторів</button>
-        <button class="tab-btn" onclick="switchSub('t-classes', this, 'screen-teacher')">3. Простір класів і Google Таблиця</button>
+        <button class="tab-btn active" onclick="switchSub('t-projector', this, 'screen-teacher')">1. Екран класу</button>
+        <button class="tab-btn" onclick="switchSub('t-generator', this, 'screen-teacher')">2. Генератор посилань</button>
+        <button class="tab-btn" onclick="switchSub('t-syllabus', this, 'screen-teacher')">3. План 32 тижні</button>
+        <button class="tab-btn" onclick="switchSub('t-classes', this, 'screen-teacher')">4. Класи і Google Таблиця</button>
       </div>
 
-      <!-- TEACHER 1: PROJECTOR MODE -->
       <div id="t-projector" class="subpanel active">
         <div class="stat-bar">
           <div>
@@ -378,95 +228,110 @@
             <button class="btn" style="padding:5px 10px;" onclick="stopTimer()">Стоп</button>
           </div>
           <div>
-            Команда А: <strong id="score-a">0</strong>
-            <button class="btn" style="padding:4px 9px;" onclick="addTeamScore('a',1)">+1</button>
+            Команда А: <strong id="score-a">0</strong> <button class="btn" style="padding:4px 9px;" onclick="addTeamScore('a',1)">+1</button>
             &nbsp;|&nbsp;
-            Команда Б: <strong id="score-b">0</strong>
-            <button class="btn" style="padding:4px 9px;" onclick="addTeamScore('b',1)">+1</button>
+            Команда Б: <strong id="score-b">0</strong> <button class="btn" style="padding:4px 9px;" onclick="addTeamScore('b',1)">+1</button>
           </div>
         </div>
-        <div class="card projector-mode">
+        <div class="card">
           <div class="no-print" style="margin-bottom:12px;">
-            <label for="screen-case-select">Оберіть еталонну «Справу тижня» для показу на дошці:</label>
+            <label for="screen-case-select">Еталонна справа:</label>
             <select id="screen-case-select" onchange="renderScreenCase()"></select>
           </div>
           <div id="screen-case-view"></div>
         </div>
       </div>
 
-      <!-- TEACHER 2: GENERATOR -->
       <div id="t-generator" class="subpanel">
         <div class="card">
-          <span class="badge">Комбінаторний рушій без повторів</span>
-          <h2>Генератор індивідуальних посилань і друкованих карток (А, Б, В, Г)</h2>
+          <h2>Генератор посилань і карток (А–Г)</h2>
           <div class="grid-3">
+            <div><label for="gen-class">Клас</label><input id="gen-class" value="7-Б" /></div>
             <div>
-              <label for="gen-class">Клас</label>
-              <input id="gen-class" value="7-Б" />
-            </div>
-            <div>
-              <label for="gen-mod">Тема / Модуль</label>
+              <label for="gen-mod">Модуль</label>
               <select id="gen-mod">
-                <option value="all">Мікс усіх 4 модулів (Залік)</option>
-                <option value="1">Модуль 1: Представництво і Довіреність</option>
-                <option value="2">Модуль 2: Трасти і Бенефіціар</option>
-                <option value="3">Модуль 3: Зберігання, Ескроу, Цифра</option>
-                <option value="4">Модуль 4: Договори приєднання і Дані</option>
+                <option value="all">Мікс усіх 4 модулів</option>
+                <option value="1">Модуль 1</option>
+                <option value="2">Модуль 2</option>
+                <option value="3">Модуль 3</option>
+                <option value="4">Модуль 4</option>
               </select>
             </div>
             <div>
-              <label for="gen-level">Рівень складності</label>
+              <label for="gen-level">Рівень</label>
               <select id="gen-level">
                 <option value="all">Усі рівні</option>
-                <option value="9-11">9–11 років (Дослідник)</option>
-                <option value="12-16">12–16+ років (Магістр)</option>
+                <option value="9-11">9–11 років</option>
+                <option value="12-16">12–16+ років</option>
               </select>
             </div>
           </div>
           <div style="margin-top:12px;">
-            <label for="gen-students">Список учнів (кожен з нового рядка — або залиште 4 варіанти для друку):</label>
+            <label for="gen-students">Учні (по одному в рядку)</label>
             <textarea id="gen-students" rows="4">Коваленко Софія
 Мельник Артем
 Бондар Дарина
 Ткаченко Максим</textarea>
           </div>
           <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
-            <button class="btn btn-emerald" onclick="generateClassLinks()">Згенерувати унікальні посилання</button>
-            <button class="btn" onclick="generatePrintableCards()">Сформувати 4 друковані картки (А–Г)</button>
-            <button class="btn btn-outline" onclick="window.print()">Роздрукувати картки</button>
+            <button class="btn btn-emerald" onclick="generateClassLinks()">Згенерувати посилання</button>
+            <button class="btn" onclick="generatePrintableCards()">4 друковані картки (А–Г)</button>
+            <button class="btn btn-outline" onclick="exportLinksCSV()">Експорт CSV</button>
+            <button class="btn btn-outline" onclick="exportLinksJSON()">Експорт JSON</button>
           </div>
           <div id="gen-output" style="margin-top:16px;"></div>
         </div>
       </div>
 
-      <!-- TEACHER 3: CLASSES & GOOGLE SHEETS -->
+      <div id="t-syllabus" class="subpanel">
+        <div class="card">
+          <h2>Календарно-тематичний план (32 тижні)</h2>
+          <div id="syllabus-table-wrap"></div>
+        </div>
+      </div>
+
       <div id="t-classes" class="subpanel">
         <div class="card">
-          <span class="badge">Простір класів вчителя</span>
-          <h2>Налаштування класів та Google Таблиці (Apps Script)</h2>
-          <p class="muted">Вставте URL вашого Google Apps Script (інструкція у файлі DOCX) — тоді натискання учнем кнопки «Надіслати результат вчителю» автоматично запише оцінку у вкладку відповідного класу!</p>
+          <h2>Простір класів та Google Таблиця (Apps Script)</h2>
           <div class="grid-2">
-            <div>
-              <label for="cls-name">Назва нового класу</label>
-              <input id="cls-name" placeholder="Наприклад: 8-А" />
-            </div>
-            <div>
-              <label for="cls-script">URL Google Apps Script (необов'язково для тесту)</label>
-              <input id="cls-script" placeholder="https://script.google.com/macros/s/.../exec" />
-            </div>
+            <div><label for="cls-name">Клас</label><input id="cls-name" placeholder="8-А" /></div>
+            <div><label for="cls-script">URL Google Apps Script (.../exec)</label><input id="cls-script" placeholder="https://script.google.com/macros/s/.../exec" /></div>
           </div>
-          <div style="margin-top:10px;">
-            <button class="btn btn-emerald" onclick="saveClassRoom()">Зберегти клас</button>
-          </div>
+          <div style="margin-top:10px;"><button class="btn btn-emerald" onclick="saveClassRoom()">Зберегти клас</button></div>
           <div id="classes-list" style="margin-top:16px;"></div>
         </div>
       </div>
     </section>
   </div>
 
+  <div class="toast" id="toast"></div>
   <script src="data.js"></script>
   <script>
-    // ==================== SEEDED PRNG (DETERMINISTIC NO-REPEAT) ====================
+    function showToast(txt) {
+      const t = document.getElementById("toast");
+      t.textContent = txt;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    function copyToClipboard(txt) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Скопійовано в буфер")).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+    function fallbackCopy(txt) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Скопійовано в буфер");
+    }
+
     function mulberry32(a) {
       return function() {
         let t = a += 0x6D2B79F5;
@@ -491,29 +356,23 @@
       return arr.slice(0, Math.min(count, arr.length));
     }
 
-    // ==================== STATE & NAVIGATION ====================
-    const STATE_KEY = "zs_tom4_state_v1";
+    const STATE_KEY = "zs_tom4_state_v2";
     let state = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
     if (!state.level) state.level = "9-11";
     if (!state.points) state.points = 0;
     if (!state.solvedIds) state.solvedIds = [];
     if (!state.classes) state.classes = [{ name: "7-Б", scriptUrl: "" }];
 
-    function saveState() {
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
-      updateStudentBar();
-    }
+    function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); updateStudentBar(); }
 
     function showScreen(name) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.querySelectorAll(".role-pill").forEach(p => p.classList.remove("active"));
-      const target = document.getElementById("screen-" + name);
-      if (target) target.classList.add("active");
-      const nav = document.getElementById("nav-" + name);
-      if (nav) nav.classList.add("active");
+      document.getElementById("screen-" + name)?.classList.add("active");
+      document.getElementById("nav-" + name)?.classList.add("active");
       if (name === "student") renderStudentAll();
       if (name === "parent") renderParentSummary();
-      if (name === "teacher") { renderScreenCaseSelect(); renderClassesList(); }
+      if (name === "teacher") { renderScreenCaseSelect(); renderSyllabusTable(); renderClassesList(); }
     }
 
     function switchSub(panelId, btn, parentId) {
@@ -524,53 +383,32 @@
       btn.classList.add("active");
     }
 
-    // ==================== STUDENT MODULE ====================
     function updateStudentBar() {
-      const sel = document.getElementById("student-level");
-      if (sel) sel.value = state.level;
-      const pts = document.getElementById("student-points");
-      if (pts) pts.textContent = state.points;
-      const slv = document.getElementById("student-solved");
-      if (slv) slv.textContent = state.solvedIds.length;
+      document.getElementById("student-level").value = state.level;
+      document.getElementById("student-points").textContent = state.points;
+      document.getElementById("student-solved").textContent = state.solvedIds.length;
     }
 
-    function changeStudentLevel() {
-      state.level = document.getElementById("student-level").value;
-      saveState();
-      renderMixTrainer();
-      renderCert();
-    }
-
-    function resetStudentProgress() {
-      state.points = 0;
-      state.solvedIds = [];
-      saveState();
-      renderStudentAll();
-    }
+    function changeStudentLevel() { state.level = document.getElementById("student-level").value; saveState(); renderMixTrainer(); renderExam10(); renderCert(); }
+    function resetStudentProgress() { state.points = 0; state.solvedIds = []; saveState(); renderStudentAll(); }
 
     function renderStudentAll() {
       updateStudentBar();
       renderCaseOfMonth();
       renderMixTrainer();
+      renderExam10();
       renderChatSim();
       renderClauseBuilder();
       renderCert();
     }
 
     function renderCaseOfMonth() {
-      const el = document.getElementById("st-month");
-      el.innerHTML = `
-        <div class="card">
-          <span class="badge">Справа місяця · ${CASE_OF_MONTH.month}</span>
-          <h2>${CASE_OF_MONTH.title}</h2>
-          <p>${CASE_OF_MONTH.story}</p>
-        </div>
+      document.getElementById("st-month").innerHTML = `
+        <div class="card"><span class="badge">${CASE_OF_MONTH.month}</span><h2>${CASE_OF_MONTH.title}</h2><p>${CASE_OF_MONTH.story}</p></div>
         ${CASE_OF_MONTH.questions.map((item, idx) => `
           <div class="card">
             <p><strong>Запитання ${idx + 1}.</strong> ${item.q}</p>
-            ${item.opts.map((o, oi) => `
-              <button class="opt-btn" onclick="checkSimple('com_${idx}', ${oi}, ${item.ans}, \`${item.exp.replace(/`/g,"'")}\`, this)">${o}</button>
-            `).join("")}
+            ${item.opts.map((o, oi) => `<button class="opt-btn" onclick="checkSimple('com_${idx}', ${oi}, ${item.ans}, \`${item.exp.replace(/`/g,"'")}\`, this)">${o}</button>`).join("")}
             <div class="feedback" id="fb_com_${idx}"></div>
           </div>
         `).join("")}
@@ -578,53 +416,66 @@
     }
 
     function renderMixTrainer() {
-      const el = document.getElementById("st-mix");
       const list = TASK_BANK.filter(t => t.level === state.level);
-      el.innerHTML = list.map((item, idx) => `
+      document.getElementById("st-mix").innerHTML = list.map((item, idx) => `
         <div class="card">
-          <span class="badge">Модуль ${item.mod} · ${item.mechanic} · ${item.level} р.</span>
+          <span class="badge">Модуль ${item.mod} · Тижд. ${item.week} · ${item.mechanic}</span>
           <p><strong>Задача ${idx + 1}.</strong> ${item.q}</p>
-          ${item.opts.map((o, oi) => `
-            <button class="opt-btn" onclick="checkSimple('${item.id}', ${oi}, ${item.ans}, \`${item.exp.replace(/`/g,"'")}\`, this)">${o}</button>
-          `).join("")}
+          ${item.opts.map((o, oi) => `<button class="opt-btn" onclick="checkSimple('${item.id}', ${oi}, ${item.ans}, \`${item.exp.replace(/`/g,"'")}\`, this)">${o}</button>`).join("")}
           <div class="feedback" id="fb_${item.id}"></div>
         </div>
       `).join("");
     }
 
+    let examAnswers = {};
+    function renderExam10() {
+      const pool = pickSeededTasks(202612, "all", state.level, 10);
+      document.getElementById("st-exam").innerHTML = `
+        <div class="card"><span class="badge">Підсумковий мікс-залік</span><h2>Крос-залік (10 запитань)</h2><p class="muted">Оберіть відповіді та натисніть «Перевірити залік».</p></div>
+        ${pool.map((item, idx) => `
+          <div class="card">
+            <p><strong>${idx + 1}.</strong> ${item.q}</p>
+            ${item.opts.map((o, oi) => `<button class="opt-btn" onclick="examAnswers[${idx}]=${oi}; this.parentElement.querySelectorAll('.opt-btn').forEach(b=>b.style.borderColor='#D4C39A'); this.style.borderColor='#1E4D3B';">${o}</button>`).join("")}
+          </div>
+        `).join("")}
+        <button class="btn btn-emerald" onclick="gradeExam10()">Перевірити залік</button>
+        <div id="exam-result" class="feedback"></div>
+      `;
+      window._examPool = pool;
+    }
+
+    function gradeExam10() {
+      const pool = window._examPool || [];
+      let ok = 0;
+      pool.forEach((t, i) => { if (examAnswers[i] === t.ans) ok++; });
+      const el = document.getElementById("exam-result");
+      el.className = "feedback show ok";
+      el.textContent = `Результат крос-заліку: ${ok} з ${pool.length} правильних відповідей.`;
+      if (ok >= 7 && !state.solvedIds.includes("exam10_pass")) {
+        state.solvedIds.push("exam10_pass");
+        state.points += 30;
+        saveState();
+      }
+    }
+
     function checkSimple(qid, chosen, ans, exp, btn) {
       const card = btn.closest(".card");
-      card.querySelectorAll(".opt-btn").forEach((b, i) => {
-        b.disabled = true;
-        if (i === ans) b.classList.add("correct");
-      });
+      card.querySelectorAll(".opt-btn").forEach((b, i) => { b.disabled = true; if (i === ans) b.classList.add("correct"); });
       const fb = document.getElementById("fb_" + qid);
       if (chosen === ans) {
         fb.className = "feedback show ok";
-        if (!state.solvedIds.includes(qid)) {
-          state.solvedIds.push(qid);
-          state.points += 10;
-          saveState();
-        }
-      } else {
-        btn.classList.add("wrong");
-        fb.className = "feedback show err";
-      }
+        if (!state.solvedIds.includes(qid)) { state.solvedIds.push(qid); state.points += 10; saveState(); }
+      } else { btn.classList.add("wrong"); fb.className = "feedback show err"; }
       fb.textContent = exp;
     }
 
     function renderChatSim() {
-      const el = document.getElementById("st-chat");
-      el.innerHTML = CHAT_SCENARIOS.map((sc, sIdx) => `
-        <div class="card">
-          <span class="badge">Симулятор переговорів</span>
-          <h3>${sc.title}</h3>
+      document.getElementById("st-chat").innerHTML = CHAT_SCENARIOS.map((sc, sIdx) => `
+        <div class="card"><h3>${sc.title}</h3>
           ${sc.steps.map((st, stIdx) => `
             <div class="chat-box">
               <div class="chat-bubble"><strong>${sc.sender}:</strong> ${st.msg}</div>
-              ${st.choices.map((ch, cIdx) => `
-                <button class="opt-btn" onclick="checkChat('ch_${sIdx}_${stIdx}', ${ch.ok}, \`${ch.reply.replace(/`/g,"'")}\`, this)">${ch.text}</button>
-              `).join("")}
+              ${st.choices.map(ch => `<button class="opt-btn" onclick="checkChat('ch_${sIdx}_${stIdx}', ${ch.ok}, \`${ch.reply.replace(/`/g,"'")}\`, this)">${ch.text}</button>`).join("")}
               <div class="feedback" id="fb_ch_${sIdx}_${stIdx}"></div>
             </div>
           `).join("")}
@@ -639,23 +490,13 @@
       const fb = document.getElementById("fb_" + id);
       fb.className = "feedback show " + (isOk ? "ok" : "err");
       fb.textContent = reply;
-      if (isOk && !state.solvedIds.includes(id)) {
-        state.solvedIds.push(id);
-        state.points += 15;
-        saveState();
-      }
+      if (isOk && !state.solvedIds.includes(id)) { state.solvedIds.push(id); state.points += 15; saveState(); }
     }
 
     function renderClauseBuilder() {
-      const el = document.getElementById("st-clause");
-      el.innerHTML = CLAUSE_BUILDER.map((cl, idx) => `
-        <div class="card">
-          <span class="badge">Конструктор захисних застережень</span>
-          <h3>${cl.title}</h3>
-          <p class="muted">Небезпечний варіант: <em>${cl.badText}</em></p>
-          ${cl.opts.map((o) => `
-            <button class="opt-btn" onclick="checkChat('cl_${idx}', ${o.ok}, \`${o.exp.replace(/`/g,"'")}\`, this)">${o.text}</button>
-          `).join("")}
+      document.getElementById("st-clause").innerHTML = CLAUSE_BUILDER.map((cl, idx) => `
+        <div class="card"><h3>${cl.title}</h3><p class="muted"><em>${cl.badText}</em></p>
+          ${cl.opts.map(o => `<button class="opt-btn" onclick="checkChat('cl_${idx}', ${o.ok}, \`${o.exp.replace(/`/g,"'")}\`, this)">${o.text}</button>`).join("")}
           <div class="feedback" id="fb_cl_${idx}"></div>
         </div>
       `).join("");
@@ -665,26 +506,22 @@
       const name = (document.getElementById("cert-name")?.value || "").trim() || "Юний Експерт Золотого Сувою";
       const city = (document.getElementById("cert-city")?.value || "").trim();
       const lvl = state.level === "9-11" ? "Дослідник (9–11 років)" : "Магістр Сувою (12–16+ років)";
-      const today = new Date().toLocaleDateString("uk-UA");
       document.getElementById("cert-box").innerHTML = `
-        <p style="color:#9E6B1E; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; margin:0;">Хроніки Золотого Сувою · Том 4</p>
-        <h2 style="font-size:1.7rem; margin:10px 0;">СЕРТИФІКАТ ЕКСПЕРТА ПРАВОВОЇ БЕЗПЕКИ</h2>
-        <p>Цим засвідчується, що</p>
-        <h3 style="font-size:1.5rem; color:#9E6B1E; margin:8px 0;">${name}</h3>
-        ${city ? `<p class="muted" style="margin:0 0 8px;">${city}</p>` : ""}
-        <p>успішно пройшов(ла) інтерактивну підготовку рівня <strong>${lvl}</strong><br>
-        та набрав(ла) <strong>${state.points} балів</strong> (вирішено справ: <strong>${state.solvedIds.length}</strong>).</p>
-        <p class="muted" style="margin-top:16px;">Дата видачі: ${today} · Золотий Кодекс: перевіряй дату, захищай дані, фіксуй бенефіціара!</p>
+        <p style="color:#9E6B1E; font-weight:700; margin:0;">Хроніки Золотого Сувою · Том 4</p>
+        <h2 style="font-size:1.65rem; margin:10px 0;">СЕРТИФІКАТ ЕКСПЕРТА ПРАВОВОЇ БЕЗПЕКИ</h2>
+        <h3 style="font-size:1.45rem; color:#9E6B1E;">${name}</h3>
+        ${city ? `<p class="muted">${city}</p>` : ""}
+        <p>Рівень: <strong>${lvl}</strong> · Бали: <strong>${state.points}</strong> · Вирішено: <strong>${state.solvedIds.length}</strong></p>
+        <p class="muted">Дата: ${new Date().toLocaleDateString("uk-UA")}</p>
       `;
     }
 
     function sendProgressEmail() {
       const name = (document.getElementById("cert-name")?.value || "Учень").trim();
-      const body = encodeURIComponent(`Звіт про прогрес у порталі «Хроніки Золотого Сувою · Том 4»:\nУчень: ${name}\nРівень: ${state.level}\nНабрано балів: ${state.points}\nВирішено справ: ${state.solvedIds.length}`);
+      const body = encodeURIComponent(`Учень: ${name}\nРівень: ${state.level}\nБали: ${state.points}\nВирішено: ${state.solvedIds.length}`);
       window.location.href = `mailto:?subject=${encodeURIComponent("Прогрес у Золотому Сувої · Том 4")}&body=${body}`;
     }
 
-    // ==================== PARENT MODULE ====================
     function unlockParent() {
       const val = (document.getElementById("parent-code").value || "").trim().toLowerCase();
       const msg = document.getElementById("parent-gate-msg");
@@ -692,106 +529,48 @@
         document.getElementById("parent-gate").style.display = "none";
         document.getElementById("parent-content").style.display = "block";
         renderParentSummary();
-      } else {
-        msg.className = "feedback show err";
-        msg.textContent = "Невірне кодове слово. Підказка: спробуйте слово «сувій» або «довіра».";
-      }
+      } else { msg.className = "feedback show err"; msg.textContent = "Невірне слово (спробуйте «сувій» або «довіра»)."; }
     }
 
     function renderParentSummary() {
-      const el = document.getElementById("parent-progress-summary");
-      if (el) {
-        el.innerHTML = `Обраний віковий рівень: <strong>${state.level} років</strong> · Набрано балів: <strong>${state.points}</strong> · Вирішено інтерактивних справ: <strong>${state.solvedIds.length}</strong>.`;
-      }
-      const list = document.getElementById("parent-cases-list");
-      if (list) {
-        list.innerHTML = FAMILY_CASES.map(fc => `
-          <div class="step-box" style="margin-bottom:12px;">
-            <strong>${fc.title}</strong><br>
-            <small class="muted">Правова опора: ${fc.norm}</small>
-            <p style="margin:6px 0 0;">${fc.talk}</p>
-          </div>
-        `).join("");
-      }
+      document.getElementById("parent-progress-summary").innerHTML = `Рівень: <strong>${state.level}</strong> · Бали: <strong>${state.points}</strong> · Вирішено: <strong>${state.solvedIds.length}</strong>.`;
+      document.getElementById("parent-cases-list").innerHTML = FAMILY_CASES.map(fc => `<div class="step-box" style="margin-bottom:10px;"><strong>${fc.title}</strong> <small class="muted">(${fc.norm})</small><p style="margin:6px 0 0;">${fc.talk}</p></div>`).join("");
     }
 
-    // ==================== TEACHER MODULE ====================
-    let timerInt = null;
-    let teamA = 0, teamB = 0;
-
-    function startTimer(sec) {
-      stopTimer();
-      let left = sec;
-      const upd = () => {
-        const m = String(Math.floor(left / 60)).padStart(2, "0");
-        const s = String(left % 60).padStart(2, "0");
-        document.getElementById("t-timer").textContent = `${m}:${s}`;
-        if (left <= 0) stopTimer();
-        left--;
-      };
-      upd();
-      timerInt = setInterval(upd, 1000);
-    }
+    let timerInt = null, teamA = 0, teamB = 0;
+    function startTimer(sec) { stopTimer(); let left = sec; const upd = () => { document.getElementById("t-timer").textContent = `${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`; if (left-- <= 0) stopTimer(); }; upd(); timerInt = setInterval(upd, 1000); }
     function stopTimer() { if (timerInt) clearInterval(timerInt); }
-    function addTeamScore(team, d) {
-      if (team === "a") { teamA += d; document.getElementById("score-a").textContent = teamA; }
-      else { teamB += d; document.getElementById("score-b").textContent = teamB; }
-    }
+    function addTeamScore(team, d) { if (team === "a") { teamA += d; document.getElementById("score-a").textContent = teamA; } else { teamB += d; document.getElementById("score-b").textContent = teamB; } }
 
     function renderScreenCaseSelect() {
       const sel = document.getElementById("screen-case-select");
-      if (sel.options.length === 0) {
-        SCREEN_CASES.forEach((sc, i) => {
-          const opt = document.createElement("option");
-          opt.value = i;
-          opt.textContent = sc.title;
-          sel.appendChild(opt);
-        });
-      }
+      if (sel.options.length === 0) SCREEN_CASES.forEach((sc, i) => { const o = document.createElement("option"); o.value = i; o.textContent = sc.title; sel.appendChild(o); });
       renderScreenCase();
     }
-
     function renderScreenCase() {
-      const idx = Number(document.getElementById("screen-case-select").value || 0);
-      const sc = SCREEN_CASES[idx];
-      document.getElementById("screen-case-view").innerHTML = `
-        <span class="badge">Модуль ${sc.mod} · Екран класу</span>
-        <h2>${sc.title}</h2>
-        <p>${sc.story}</p>
-        <div style="margin-top:12px;">
-          ${sc.steps.map((st, i) => `
-            <div style="margin-bottom:8px;">
-              <button class="btn btn-outline no-print" onclick="document.getElementById('sc_step_${i}').style.display='block'">Відкрити ${st.label}</button>
-              <div id="sc_step_${i}" class="step-box" style="display:none;"><strong>${st.label}:</strong> ${st.text}</div>
-            </div>
-          `).join("")}
-        </div>
-      `;
+      const sc = SCREEN_CASES[Number(document.getElementById("screen-case-select").value || 0)];
+      document.getElementById("screen-case-view").innerHTML = `<span class="badge">Модуль ${sc.mod}</span><h2>${sc.title}</h2><p>${sc.story}</p>` +
+        sc.steps.map((st, i) => `<div style="margin-bottom:8px;"><button class="btn btn-outline no-print" onclick="document.getElementById('sc_step_${i}').style.display='block'">Відкрити ${st.label}</button><div id="sc_step_${i}" class="step-box" style="display:none;"><strong>${st.label}:</strong> ${st.text}</div></div>`).join("");
+    }
+
+    function renderSyllabusTable() {
+      document.getElementById("syllabus-table-wrap").innerHTML = `<table><thead><tr><th>Тижд.</th><th>Модуль</th><th>Тема уроку</th><th>Механіка</th></tr></thead><tbody>` +
+        SYLLABUS_32_WEEKS.map(r => `<tr><td>${r.week}</td><td>${r.mod}</td><td>${r.title}</td><td>${r.mechanic}</td></tr>`).join("") + `</tbody></table>`;
     }
 
     function saveClassRoom() {
       const name = document.getElementById("cls-name").value.trim();
       const scriptUrl = document.getElementById("cls-script").value.trim();
       if (!name) return;
-      const existing = state.classes.find(c => c.name === name);
-      if (existing) existing.scriptUrl = scriptUrl;
-      else state.classes.push({ name, scriptUrl });
-      saveState();
-      document.getElementById("cls-name").value = "";
-      document.getElementById("cls-script").value = "";
-      renderClassesList();
+      const ex = state.classes.find(c => c.name === name);
+      if (ex) ex.scriptUrl = scriptUrl; else state.classes.push({ name, scriptUrl });
+      saveState(); renderClassesList(); showToast("Клас збережено");
     }
-
     function renderClassesList() {
-      const el = document.getElementById("classes-list");
-      el.innerHTML = state.classes.map((c, idx) => `
-        <div class="link-row">
-          <div><strong>Клас ${c.name}</strong> · <span class="muted">${c.scriptUrl ? "Google Таблиця підключена" : "Без Google Script (звіт на пошту/буфер)"}</span></div>
-          <button class="btn btn-outline" style="padding:5px 10px;" onclick="document.getElementById('gen-class').value='${c.name}'; switchSub('t-generator', document.querySelectorAll('#screen-teacher .tab-btn')[1], 'screen-teacher')">Згенерувати посилання</button>
-        </div>
-      `).join("");
+      document.getElementById("classes-list").innerHTML = state.classes.map(c => `<div class="link-row"><div><strong>Клас ${c.name}</strong> · <span class="muted">${c.scriptUrl ? "Google Таблиця підключена" : "Без Google Script"}</span></div><button class="btn btn-outline" style="padding:5px 10px;" onclick="document.getElementById('gen-class').value='${c.name}'; switchSub('t-generator', document.querySelectorAll('#screen-teacher .tab-btn')[1], 'screen-teacher')">До генератора</button></div>`).join("");
     }
 
+    let lastGeneratedLinks = [];
     function generateClassLinks() {
       const cls = document.getElementById("gen-class").value.trim() || "7-Б";
       const mod = document.getElementById("gen-mod").value;
@@ -800,44 +579,45 @@
       const clsObj = state.classes.find(c => c.name === cls);
       const scriptParam = clsObj && clsObj.scriptUrl ? `&script=${encodeURIComponent(clsObj.scriptUrl)}` : "";
       const baseUrl = window.location.href.split("?")[0];
-
-      const rows = names.map((nm, i) => {
+      lastGeneratedLinks = names.map((nm, i) => {
         const seed = Math.floor(10000 + Math.random() * 89999) + i * 137;
-        const url = `${baseUrl}?class=${encodeURIComponent(cls)}&seed=${seed}&mod=${mod}&lvl=${lvl}&student=${encodeURIComponent(nm)}${scriptParam}`;
-        return `
-          <div class="link-row">
-            <div><strong>${nm}</strong> (seed: ${seed})</div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-outline" style="padding:4px 9px;" onclick="navigator.clipboard.writeText('${url}'); alert('Посилання скопійовано!')">Копіювати</button>
-              <a class="btn btn-emerald" style="padding:4px 9px; text-decoration:none;" href="${url}" target="_blank">Відкрити</a>
-            </div>
-          </div>
-        `;
-      }).join("");
-      document.getElementById("gen-output").innerHTML = `<h3>Унікальні посилання для класу ${cls} (без повторів):</h3>` + rows;
+        return { className: cls, student: nm, seed, url: `${baseUrl}?class=${encodeURIComponent(cls)}&seed=${seed}&mod=${mod}&lvl=${lvl}&student=${encodeURIComponent(nm)}${scriptParam}` };
+      });
+      document.getElementById("gen-output").innerHTML = `<h3>Посилання для класу ${cls}:</h3>` + lastGeneratedLinks.map(r =>
+        `<div class="link-row"><div><strong>${r.student}</strong> (seed: ${r.seed})</div><div style="display:flex; gap:6px;"><button class="btn btn-outline" style="padding:4px 9px;" onclick="copyToClipboard('${r.url}')">Копіювати</button><a class="btn btn-emerald" style="padding:4px 9px; text-decoration:none;" href="${r.url}" target="_blank">Відкрити</a></div></div>`
+      ).join("");
+    }
+
+    function exportLinksCSV() {
+      if (!lastGeneratedLinks.length) return showToast("Спочатку згенеруйте посилання");
+      const csv = "Class,Student,Seed,URL\n" + lastGeneratedLinks.map(r => `"${r.className}","${r.student}",${r.seed},"${r.url}"`).join("\n");
+      downloadFile("links_tom4.csv", csv, "text/csv;charset=utf-8;");
+    }
+    function exportLinksJSON() {
+      if (!lastGeneratedLinks.length) return showToast("Спочатку згенеруйте посилання");
+      downloadFile("links_tom4.json", JSON.stringify(lastGeneratedLinks, null, 2), "application/json");
+    }
+    function downloadFile(name, content, type) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name;
+      a.click();
     }
 
     function generatePrintableCards() {
-      const mod = document.getElementById("gen-mod").value;
-      const lvl = document.getElementById("gen-level").value;
+      const mod = document.getElementById("gen-mod").value, lvl = document.getElementById("gen-level").value;
       const letters = ["А", "Б", "В", "Г"];
-      let html = `<h3>Друковані картки для зошитів (4 унікальні варіанти)</h3>`;
-      let keyHtml = `<div class="card"><h3>Ключі-відповіді для вчителя</h3>`;
+      let html = `<h3>4 друковані картки (А–Г)</h3>`, keys = `<div class="card"><h3>Ключі</h3>`;
       letters.forEach((lt, i) => {
         const seed = Math.floor(10000 + Math.random() * 89999) + i * 911;
         const tasks = pickSeededTasks(seed, mod, lvl, 3);
-        html += `<div class="card"><strong>Варіант ${lt} (код ${seed})</strong>` +
-          tasks.map((t, ti) => `<p><strong>${ti + 1}.</strong> ${t.q}<br><span class="muted">A) ${t.opts[0]} | Б) ${t.opts[1]} | В) ${t.opts[2]}</span></p>`).join("") +
-          `</div>`;
-        keyHtml += `<p><strong>Варіант ${lt}:</strong> ` + tasks.map((t, ti) => `${ti + 1}) ${["А","Б","В"][t.ans]}`).join(", ") + `</p>`;
+        html += `<div class="card"><strong>Варіант ${lt} (${seed})</strong>` + tasks.map((t, ti) => `<p><strong>${ti+1}.</strong> ${t.q}<br><span class="muted">А) ${t.opts[0]} | Б) ${t.opts[1]} | В) ${t.opts[2]}</span></p>`).join("") + `</div>`;
+        keys += `<p><strong>${lt}:</strong> ` + tasks.map((t, ti) => `${ti+1}) ${["А","Б","В"][t.ans]}`).join(", ") + `</p>`;
       });
-      keyHtml += `</div>`;
-      document.getElementById("gen-output").innerHTML = html + keyHtml;
+      document.getElementById("gen-output").innerHTML = html + keys + `</div>`;
     }
 
-    // ==================== ASSIGNMENT MODE (FROM URL PARAMS) ====================
     let assignData = { cls: "", seed: "", student: "", script: "", tasks: [], score: 0, answered: {} };
-
     function checkUrlAssignment() {
       const params = new URLSearchParams(window.location.search);
       if (!params.has("seed")) return;
@@ -845,42 +625,24 @@
       assignData.seed = params.get("seed");
       assignData.student = params.get("student") || "";
       assignData.script = params.get("script") || "";
-      const mod = params.get("mod") || "all";
-      const lvl = params.get("lvl") || "all";
-      assignData.tasks = pickSeededTasks(assignData.seed, mod, lvl, 5);
-
+      assignData.tasks = pickSeededTasks(assignData.seed, params.get("mod") || "all", params.get("lvl") || "all", 5);
       document.getElementById("assign-class").textContent = assignData.cls;
       document.getElementById("assign-seed").textContent = assignData.seed;
       document.getElementById("assign-total").textContent = assignData.tasks.length;
       document.getElementById("assign-name").value = assignData.student;
-
-      // Load saved answers for this seed
-      const saved = JSON.parse(localStorage.getItem("zs_assign_" + assignData.seed) || "{}");
-      assignData.answered = saved.answered || {};
+      assignData.answered = (JSON.parse(localStorage.getItem("zs_assign_" + assignData.seed) || "{}")).answered || {};
       renderAssignQuestions();
       showScreen("assign");
     }
 
     function renderAssignQuestions() {
       let score = 0;
-      const el = document.getElementById("assign-questions");
-      el.innerHTML = assignData.tasks.map((t, idx) => {
-        const chosen = assignData.answered[idx];
-        const done = chosen !== undefined;
+      document.getElementById("assign-questions").innerHTML = assignData.tasks.map((t, idx) => {
+        const chosen = assignData.answered[idx], done = chosen !== undefined;
         if (done && chosen === t.ans) score++;
-        return `
-          <div class="card">
-            <span class="badge">Модуль ${t.mod} · ${t.mechanic}</span>
-            <p><strong>Завдання ${idx + 1}.</strong> ${t.q}</p>
-            ${t.opts.map((o, oi) => {
-              let cls = "opt-btn";
-              if (done && oi === t.ans) cls += " correct";
-              else if (done && oi === chosen && chosen !== t.ans) cls += " wrong";
-              return `<button class="${cls}" ${done ? "disabled" : ""} onclick="answerAssign(${idx}, ${oi})">${o}</button>`;
-            }).join("")}
-            <div class="feedback ${done ? "show " + (chosen === t.ans ? "ok" : "err") : ""}">${done ? t.exp : ""}</div>
-          </div>
-        `;
+        return `<div class="card"><span class="badge">Модуль ${t.mod} · ${t.mechanic}</span><p><strong>${idx+1}.</strong> ${t.q}</p>` +
+          t.opts.map((o, oi) => `<button class="opt-btn ${done && oi===t.ans ? 'correct' : (done && oi===chosen && chosen!==t.ans ? 'wrong' : '')}" ${done ? "disabled" : ""} onclick="answerAssign(${idx},${oi})">${o}</button>`).join("") +
+          `<div class="feedback ${done ? "show " + (chosen===t.ans?"ok":"err") : ""}">${done ? t.exp : ""}</div></div>`;
       }).join("");
       assignData.score = score;
       document.getElementById("assign-score").textContent = score;
@@ -893,10 +655,9 @@
     }
 
     async function submitAssignment() {
-      const studentName = document.getElementById("assign-name").value.trim() || "Без імені";
       const payload = {
         className: assignData.cls,
-        student: studentName,
+        student: document.getElementById("assign-name").value.trim() || "Без імені",
         seed: assignData.seed,
         score: assignData.score,
         total: assignData.tasks.length,
@@ -905,36 +666,36 @@
       const msg = document.getElementById("assign-submit-msg");
       if (assignData.script) {
         try {
-          await fetch(assignData.script, {
+          const res = await fetch(assignData.script, {
             method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
           });
-          msg.className = "feedback show ok";
-          msg.textContent = `Результат (${payload.score}/${payload.total}) надіслано в Google Таблицю вчителя (вкладка класу ${payload.className})!`;
+          const data = await res.json();
+          if (data && data.status === "ok") {
+            msg.className = "feedback show ok";
+            msg.textContent = `Записано в Google Таблицю вчителя (${payload.score}/${payload.total})!`;
+            return;
+          }
+        } catch (e) {
+          msg.className = "feedback show err";
+          msg.textContent = "Не вдалося підтвердити запис у Google Таблицю (перевірте доступ «Усі» у Apps Script). Скористайтеся копіюванням протоколу.";
           return;
-        } catch (e) {}
+        }
       }
-      const txt = `Протокол Золотого Сувою · Том 4\nКлас: ${payload.className}\nУчень: ${payload.student}\nВаріант (seed): ${payload.seed}\nРезультат: ${payload.score} з ${payload.total}\nДата: ${payload.date}`;
+      const txt = `Клас: ${payload.className} | Учень: ${payload.student} | Seed: ${payload.seed} | Бал: ${payload.score}/${payload.total}`;
+      copyToClipboard(txt);
       msg.className = "feedback show ok";
-      msg.textContent = "Протокол сформовано! Якщо вчитель не підключив Google Script, натисніть «Скопіювати протокол» і надішліть у чат класу.";
-      window.location.href = `mailto:?subject=${encodeURIComponent("Залік Золотий Сувій " + payload.className + " " + payload.student)}&body=${encodeURIComponent(txt)}`;
+      msg.textContent = "Протокол скопійовано в буфер обміну (Apps Script не підключено).";
     }
 
     function copyAssignmentReport() {
-      const studentName = document.getElementById("assign-name").value.trim() || "Без імені";
-      const txt = `Клас: ${assignData.cls} | Учень: ${studentName} | Варіант: ${assignData.seed} | Бал: ${assignData.score}/${assignData.tasks.length}`;
-      navigator.clipboard.writeText(txt);
-      alert("Протокол скопійовано:\n" + txt);
+      const nm = document.getElementById("assign-name").value.trim() || "Без імені";
+      copyToClipboard(`Клас: ${assignData.cls} | Учень: ${nm} | Seed: ${assignData.seed} | Бал: ${assignData.score}/${assignData.tasks.length}`);
     }
 
-    function exitAssignmentMode() {
-      window.history.replaceState({}, "", window.location.pathname);
-      showScreen("home");
-    }
+    function exitAssignmentMode() { window.history.replaceState({}, "", window.location.pathname); showScreen("home"); }
 
-    // Init
     checkUrlAssignment();
     updateStudentBar();
   </script>
