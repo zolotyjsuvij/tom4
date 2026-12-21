@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Хроніки Золотого Сувою · Том 4 — Освітній портал і Тренажер (v2.0)</title>
+  <title>Хроніки Золотого Сувою · Том 4 — Освітній портал і Тренажер (v2.4)</title>
   <style>
     :root {
       --emerald: #1E4D3B;
@@ -78,7 +78,7 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <small>Освітня екосистема «Хроніки Золотого Сувою» · Том 4 · v2.0</small>
+        <small>Освітня екосистема «Хроніки Золотого Сувою» · Том 4 · v2.4</small>
         <h1>Арена Довіри та Права</h1>
       </div>
       <div class="role-switcher">
@@ -94,7 +94,7 @@
     <!-- HOME -->
     <section id="screen-home" class="screen active">
       <div class="card" style="text-align:center;">
-        <span class="badge">Єдиний портал входу за QR-кодом · v2.0</span>
+        <span class="badge">Єдиний портал входу за QR-кодом · v2.4</span>
         <h2>Оберіть свою роль у світі Золотого Сувою</h2>
         <p class="muted">Представництво, Довіреність, Трасти, Зберігання, Ескроу, Договори приєднання та Цифрові активи</p>
       </div>
@@ -152,12 +152,23 @@
     <!-- STUDENT -->
     <section id="screen-student" class="screen">
       <div class="stat-bar">
-        <div>
-          Рівень:
-          <select id="student-level" onchange="changeStudentLevel()" style="width:auto; display:inline-block; padding:4px 8px; margin-left:6px;">
-            <option value="9-11">9–11 років (Дослідник)</option>
-            <option value="12-16">12–16+ років (Магістр)</option>
-          </select>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <div>
+            Рівень:
+            <select id="student-level" onchange="changeStudentLevel()" style="width:auto; display:inline-block; padding:4px 8px; margin-left:6px;">
+              <option value="9-11">9–11 років (Дослідник)</option>
+              <option value="12-16">12–16+ років (Магістр)</option>
+            </select>
+          </div>
+          <div>
+            Книга:
+            <select id="student-book" onchange="changeStudentBook()" style="width:auto; display:inline-block; padding:4px 8px; margin-left:6px;">
+              <option value="all">Усі книги Тому 4</option>
+              <option value="book1">Книга 1 (6–9)</option>
+              <option value="book2">Книга 2 (10–13)</option>
+              <option value="book3">Книга 3 (14–16+ / Дорослі)</option>
+            </select>
+          </div>
         </div>
         <div>Бали: <strong id="student-points">0</strong> · Вирішено: <strong id="student-solved">0</strong></div>
         <button class="btn" style="padding:6px 12px; font-size:0.82rem;" onclick="resetStudentProgress()">Скинути прогрес</button>
@@ -168,6 +179,8 @@
         <button class="tab-btn" onclick="switchSub('st-exam', this, 'screen-student')">Крос-залік (10)</button>
         <button class="tab-btn" onclick="switchSub('st-chat', this, 'screen-student')">Чат-пастки</button>
         <button class="tab-btn" onclick="switchSub('st-clause', this, 'screen-student')">Застереження</button>
+        <button class="tab-btn" onclick="switchSub('st-blitz', this, 'screen-student')">Бліц-прапорці</button>
+        <button class="tab-btn" onclick="switchSub('st-glossary', this, 'screen-student')">Глосарій EN–UA</button>
         <button class="tab-btn" onclick="switchSub('st-cert', this, 'screen-student')">Сертифікат</button>
       </div>
       <div id="st-month" class="subpanel active"></div>
@@ -175,6 +188,8 @@
       <div id="st-exam" class="subpanel"></div>
       <div id="st-chat" class="subpanel"></div>
       <div id="st-clause" class="subpanel"></div>
+      <div id="st-blitz" class="subpanel"></div>
+      <div id="st-glossary" class="subpanel"></div>
       <div id="st-cert" class="subpanel">
         <div class="card">
           <span class="badge">Іменна нагорода</span>
@@ -359,6 +374,7 @@
     const STATE_KEY = "zs_tom4_state_v2";
     let state = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
     if (!state.level) state.level = "9-11";
+    if (!state.book) state.book = "all";
     if (!state.points) state.points = 0;
     if (!state.solvedIds) state.solvedIds = [];
     if (!state.classes) state.classes = [{ name: "7-Б", scriptUrl: "" }];
@@ -385,11 +401,13 @@
 
     function updateStudentBar() {
       document.getElementById("student-level").value = state.level;
+      if (document.getElementById("student-book")) document.getElementById("student-book").value = state.book;
       document.getElementById("student-points").textContent = state.points;
       document.getElementById("student-solved").textContent = state.solvedIds.length;
     }
 
     function changeStudentLevel() { state.level = document.getElementById("student-level").value; saveState(); renderMixTrainer(); renderExam10(); renderCert(); }
+    function changeStudentBook() { state.book = document.getElementById("student-book").value; saveState(); renderMixTrainer(); renderExam10(); renderCert(); }
     function resetStudentProgress() { state.points = 0; state.solvedIds = []; saveState(); renderStudentAll(); }
 
     function renderStudentAll() {
@@ -415,11 +433,24 @@
       `;
     }
 
+    function matchesBook(item, bookFilter) {
+      if (!bookFilter || bookFilter === "all") return true;
+      if (item.book) return item.book === bookFilter;
+      if (bookFilter === "book1") return item.level === "9-11";
+      if (bookFilter === "book2") return item.level === "12-16";
+      if (bookFilter === "book3") return item.level === "12-16" && Number(item.mod) >= 2;
+      return true;
+    }
+
     function renderMixTrainer() {
-      const list = TASK_BANK.filter(t => t.level === state.level);
-      document.getElementById("st-mix").innerHTML = list.map((item, idx) => `
+      let list = TASK_BANK.filter(t => t.level === state.level && matchesBook(t, state.book));
+      if (!list.length) list = TASK_BANK.filter(t => matchesBook(t, state.book));
+      const edInfo = (typeof BOOK_EDITIONS !== "undefined" && state.book !== "all" && BOOK_EDITIONS[state.book])
+        ? `<div class="card"><span class="badge">${BOOK_EDITIONS[state.book].age}</span><h3>${BOOK_EDITIONS[state.book].title}</h3><p class="muted">Відфільтровано задач: ${list.length}</p></div>`
+        : `<div class="card"><span class="badge">Усі книги Тому 4</span><h3>Крос-тренажер</h3><p class="muted">Рівень: ${state.level} · Задач: ${list.length}</p></div>`;
+      document.getElementById("st-mix").innerHTML = edInfo + list.map((item, idx) => `
         <div class="card">
-          <span class="badge">Модуль ${item.mod} · Тижд. ${item.week} · ${item.mechanic}</span>
+          <span class="badge">Модуль ${item.mod} · Тижд. ${item.week} · ${item.mechanic}${item.book ? " · " + item.book.toUpperCase() : ""}</span>
           <p><strong>Задача ${idx + 1}.</strong> ${item.q}</p>
           ${item.opts.map((o, oi) => `<button class="opt-btn" onclick="checkSimple('${item.id}', ${oi}, ${item.ans}, \`${item.exp.replace(/`/g,"'")}\`, this)">${o}</button>`).join("")}
           <div class="feedback" id="fb_${item.id}"></div>
@@ -429,7 +460,8 @@
 
     let examAnswers = {};
     function renderExam10() {
-      const pool = pickSeededTasks(202612, "all", state.level, 10);
+      const basePool = TASK_BANK.filter(t => matchesBook(t, state.book));
+      const pool = (basePool.length >= 10 ? basePool : TASK_BANK).slice(0, 10);
       document.getElementById("st-exam").innerHTML = `
         <div class="card"><span class="badge">Підсумковий мікс-залік</span><h2>Крос-залік (10 запитань)</h2><p class="muted">Оберіть відповіді та натисніть «Перевірити залік».</p></div>
         ${pool.map((item, idx) => `
@@ -695,6 +727,34 @@
     }
 
     function exitAssignmentMode() { window.history.replaceState({}, "", window.location.pathname); showScreen("home"); }
+
+    
+    function renderBlitz() {
+      if (typeof BLITZ_RED_FLAGS === "undefined") return;
+      document.getElementById("st-blitz").innerHTML =
+        `<div class="card"><span class="badge">5 секунд на перевірку</span><h2>Бліц-тренажер «Червоний прапорець»</h2></div>` +
+        BLITZ_RED_FLAGS.map((b, i) => `
+          <div class="card">
+            <p><strong>${i+1}.</strong> <em>${b.snippet}</em></p>
+            <button class="btn btn-outline" onclick="document.getElementById('bf_ans_${i}').style.display='block'">Відкрити діагноз</button>
+            <div id="bf_ans_${i}" class="step-box" style="display:none;"><strong>${b.flag}</strong> — ${b.exp}</div>
+          </div>
+        `).join("");
+    }
+    function renderGlossary() {
+      if (typeof LEGAL_GLOSSARY_EN_UA === "undefined") return;
+      document.getElementById("st-glossary").innerHTML =
+        `<div class="card"><span class="badge">Доктрина та ЦКУ</span><h2>Англо-український глосарій</h2>` +
+        `<table><thead><tr><th>English</th><th>Українською</th><th>Норма / Опора</th></tr></thead><tbody>` +
+        LEGAL_GLOSSARY_EN_UA.map(g => `<tr><td><strong>${g.en}</strong></td><td>${g.ua}</td><td>${g.ref}</td></tr>`).join("") +
+        `</tbody></table></div>`;
+    }
+    const _origRenderStudentAll = renderStudentAll;
+    renderStudentAll = function() {
+      _origRenderStudentAll();
+      renderBlitz();
+      renderGlossary();
+    };
 
     checkUrlAssignment();
     updateStudentBar();
