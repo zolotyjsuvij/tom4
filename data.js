@@ -6,7 +6,7 @@
 // ============================================================================
 
 const PORTAL_CONFIG = {
-  version: "2.1",
+  version: "2.2",
   parentKeywords: ["сувій", "горішок", "довіра", "скельце", "2026"],
   modules: [
     { id: 1, title: "Модуль 1: Представництво, Довіреність і Комісія (Тижні 1–8)" },
@@ -276,7 +276,7 @@ const FAMILY_CASES = [
   { title: "Вечірній кейс 3: Заява до школи чи гуртка", norm: "Модель явного трасту + ст. 242 ЦКУ", talk: "Проговоріть ролі: батьки — засновники, школа/гурток — управитель у межах мети, дитина — бенефіціар." }
 ];
 
-// -------------------- РОЗШИРЕННЯ v2.1: КНИГИ 1–3, 14+ ТА ГЛОСАРІЙ --------------------
+// -------------------- РОЗШИРЕННЯ v2.2: КНИГИ 1–3, 14+, ГЛОСАРІЙ І БЛІЦ --------------------
 const BOOK_EDITIONS = {
   book1: { id: "book1", age: "6–9", title: "Таємниці Чарівних Скриньок і Довіреностей", level: "9-11", modules: [1, 2, 3, 4] },
   book2: { id: "book2", age: "10–13", title: "Вартові Справедливості: Секрети Трастів і Договорів", level: "12-16", modules: [1, 2, 3, 4] },
@@ -370,8 +370,15 @@ const LEGAL_GLOSSARY_EN_UA = [
   { en: "UBO (Ultimate Beneficial Owner)", ua: "Кінцевий бенефіціарний власник", ref: "Закон № 361-IX / FATF" }
 ];
 
-if (typeof TASK_BANK !== "undefined") TASK_BANK.push(...EXTRA_TASKS_V2_1);
-if (typeof CHAT_SCENARIOS !== "undefined") CHAT_SCENARIOS.push(...EXTRA_CHAT_SCENARIOS_V2_1);
-if (typeof CLAUSE_BUILDER !== "undefined") CLAUSE_BUILDER.push(...EXTRA_CLAUSE_BUILDER_V2_1);
-if (typeof SCREEN_CASES !== "undefined") SCREEN_CASES.push(...EXTRA_SCREEN_CASES_V2_1);
-if (typeof FAMILY_CASES !== "undefined") FAMILY_CASES.push(...EXTRA_FAMILY_CASES_V2_1);
+const BLITZ_RED_FLAGS = [
+  { id: "bf1", snippet: "«Довіреність на продаж авто. Підпис: Петренко» (дати немає)", flag: "Нікчемність без дати (ч. 3 ст. 247 ЦКУ)", exp: "Без дати видачі довіреність не має юридичної сили." },
+  { id: "bf2", snippet: "«Гардероб відповідальності не несе; номерок — сувенір»", flag: "Незаконна відмова від зберігання (ст. 973 ЦКУ)", exp: "Жетон підтверджує договір зберігання незалежно від вивіски." },
+  { id: "bf3", snippet: "«Прийми 20 000 грн на свою картку й перекинь далі — 2 000 грн твої»", flag: "Вербування в «дропи»", exp: "Ризик блокування рахунків, фінансової та кримінальної відповідальності." },
+  { id: "bf4", snippet: "«Управитель звільняється від відповідальності навіть за умисний обман»", flag: "Нікчемність звільнення від умислу (ч. 3 ст. 614 ЦКУ)", exp: "Жоден договір чи траст не виправдовує свідомий обман." }
+];
+
+TASK_BANK.push(...EXTRA_TASKS_V2_1);
+CHAT_SCENARIOS.push(...EXTRA_CHAT_SCENARIOS_V2_1);
+CLAUSE_BUILDER.push(...EXTRA_CLAUSE_BUILDER_V2_1);
+SCREEN_CASES.push(...EXTRA_SCREEN_CASES_V2_1);
+FAMILY_CASES.push(...EXTRA_FAMILY_CASES_V2_1);
