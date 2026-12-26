@@ -12,13 +12,13 @@ function doPost(e) {
     var sheet = ss.getSheetByName(sheetName);
     if (!sheet) {
       sheet = ss.insertSheet(sheetName);
-      sheet.appendRow(["Дата і час", "Клас", "ПІБ учня", "Код варіанта (seed)", "Набрано балів", "Максимум"]);
+      sheet.appendRow(["Дата і час", "Клас", "Код учня (анонімно)", "Код варіанта (seed)", "Набрано балів", "Максимум"]);
       sheet.getRange(1, 1, 1, 6).setFontWeight("bold").setBackground("#E6F4EC");
     }
     sheet.appendRow([
       data.date || new Date().toLocaleString("uk-UA"),
       data.className || "",
-      data.student || "Без імені",
+      data.studentCode || data.code || "ANON",
       data.seed || "",
       data.score || 0,
       data.total || 5
