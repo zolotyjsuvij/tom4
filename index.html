@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Хроніки Золотого Сувою · Том 4 — Освітній портал і Тренажер (v2.5)</title>
+  <title>Хроніки Золотого Сувою · Том 4 — Освітній портал і Тренажер (v7.2)</title>
   <style>
     :root {
       --emerald: #1E4D3B;
@@ -78,7 +78,7 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <small>Освітня екосистема «Хроніки Золотого Сувою» · Том 4 · v2.5</small>
+        <small>Освітня екосистема «Хроніки Золотого Сувою» · Том 4 · v7.2</small>
         <h1>Арена Довіри та Права</h1>
       </div>
       <div class="role-switcher">
@@ -94,13 +94,13 @@
     <!-- HOME -->
     <section id="screen-home" class="screen active">
       <div class="card" style="text-align:center;">
-        <span class="badge">Єдиний портал входу за QR-кодом · v2.5</span>
+        <span class="badge">Єдиний портал входу за QR-кодом · 4 книги · v7.2</span>
         <h2>Оберіть свою роль у світі Золотого Сувою</h2>
         <p class="muted">Представництво, Довіреність, Трасти, Зберігання, Ескроу, Договори приєднання та Цифрові активи</p>
       </div>
       <div class="grid-3">
         <div class="card portal-card" onclick="showScreen('student')">
-          <span class="badge">9–11 та 12–16+ років</span>
+          <span class="badge">6–9 · 10–13 · 14–16 · 17+ / дорослі</span>
           <h3>Я — Юний Експерт (Учень)</h3>
           <p>Справа місяця, Крос-тренажер, Крос-залік (10 питань), Чат-пастки, Конструктор застережень і Сертифікат.</p>
           <button class="btn btn-emerald">Увійти як Учень</button>
@@ -131,8 +131,8 @@
         <h2>Індивідуальний залік учня</h2>
         <div class="grid-2" style="margin-bottom:12px;">
           <div>
-            <label for="assign-name">Прізвище та ім'я учня</label>
-            <input id="assign-name" placeholder="Введи своє ім'я та прізвище" />
+            <label for="assign-name">Анонімний код учня (Правило 11)</label>
+            <input id="assign-name" placeholder="Наприклад: U-07" />
           </div>
           <div>
             <label>Збереження</label>
@@ -156,17 +156,21 @@
           <div>
             Рівень:
             <select id="student-level" onchange="changeStudentLevel()" style="width:auto; display:inline-block; padding:4px 8px; margin-left:6px;">
-              <option value="9-11">9–11 років (Дослідник)</option>
-              <option value="12-16">12–16+ років (Магістр)</option>
+              <option value="9-11">6–13 років (Дослідник)</option>
+              <option value="12-16">14–17+ / дорослі (Магістр)</option>
             </select>
           </div>
           <div>
             Книга:
             <select id="student-book" onchange="changeStudentBook()" style="width:auto; display:inline-block; padding:4px 8px; margin-left:6px;">
-              <option value="all">Усі книги Тому 4</option>
-              <option value="book1">Книга 1 (6–9)</option>
-              <option value="book2">Книга 2 (10–13)</option>
-              <option value="book3">Книга 3 (14–16+ / Дорослі)</option>
+              <option value="all">Усі книги Тому 4 (1–4)</option>
+              <option value="book1">Книга 1 (6–9) · Код Скляного Сейфа</option>
+              <option value="book2">Книга 2 (10–13) · Вартові Справедливості</option>
+              <option value="book3">Книга 3 (14–16) · Перший щит</option>
+              <option value="book4">Книга 4 (17+ / дорослі) · Архітектори Довіри</option>
+              <option value="pair14">Парний режим 1 + 4</option>
+              <option value="pair24">Парний режим 2 + 4</option>
+              <option value="pair34">Парний режим 3 + 4</option>
             </select>
           </div>
         </div>
@@ -276,17 +280,17 @@
               <label for="gen-level">Рівень</label>
               <select id="gen-level">
                 <option value="all">Усі рівні</option>
-                <option value="9-11">9–11 років</option>
-                <option value="12-16">12–16+ років</option>
+                <option value="9-11">6–13 років</option>
+                <option value="12-16">14–17+ / дорослі</option>
               </select>
             </div>
           </div>
           <div style="margin-top:12px;">
-            <label for="gen-students">Учні (по одному в рядку)</label>
-            <textarea id="gen-students" rows="4">Коваленко Софія
-Мельник Артем
-Бондар Дарина
-Ткаченко Максим</textarea>
+            <label for="gen-students">Анонімні коди учнів (по одному в рядку, без ПІБ — Правило 11)</label>
+            <textarea id="gen-students" rows="4">U-01
+U-02
+U-03
+U-04</textarea>
           </div>
           <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
             <button class="btn btn-emerald" onclick="generateClassLinks()">Згенерувати посилання</button>
@@ -439,6 +443,10 @@
       if (bookFilter === "book1") return item.level === "9-11";
       if (bookFilter === "book2") return item.level === "12-16";
       if (bookFilter === "book3") return item.level === "12-16" && Number(item.mod) >= 2;
+      if (bookFilter === "book4") return item.level === "12-16" && Number(item.mod) >= 3;
+      if (bookFilter === "pair14") return item.level === "9-11" || (item.level === "12-16" && Number(item.mod) >= 3);
+      if (bookFilter === "pair24") return item.level === "12-16";
+      if (bookFilter === "pair34") return item.level === "12-16" && Number(item.mod) >= 2;
       return true;
     }
 
@@ -509,7 +517,7 @@
       const pool = pickSeededUniqueTasks(seed, state.book, 10);
       document.getElementById("st-exam").innerHTML = `
         <div class="card">
-          <span class="badge">Підсумковий мікс-залік · v2.5</span>
+          <span class="badge">Підсумковий мікс-залік · 4 книги · v7.2</span>
           <h2>Крос-залік (10 запитань)</h2>
           <p class="muted">Книга: <strong>${bookLabel}</strong> · Детермінований варіант (seed): <strong>${seed}</strong> (без повторів).</p>
           <button class="btn btn-outline" onclick="rotateExamSeed()">Новий варіант (seed)</button>
@@ -676,7 +684,7 @@
 
     function exportLinksCSV() {
       if (!lastGeneratedLinks.length) return showToast("Спочатку згенеруйте посилання");
-      const csv = "Class,Student,Seed,URL\n" + lastGeneratedLinks.map(r => `"${r.className}","${r.student}",${r.seed},"${r.url}"`).join("\n");
+      const csv = "Class,StudentCode,Seed,URL\n" + lastGeneratedLinks.map(r => `"${r.className}","${r.student}",${r.seed},"${r.url}"`).join("\n");
       downloadFile("links_tom4.csv", csv, "text/csv;charset=utf-8;");
     }
     function exportLinksJSON() {
@@ -745,7 +753,7 @@
     async function submitAssignment() {
       const payload = {
         className: assignData.cls,
-        student: document.getElementById("assign-name").value.trim() || "Без імені",
+        studentCode: document.getElementById("assign-name").value.trim() || "ANON",
         seed: assignData.seed,
         score: assignData.score,
         total: assignData.tasks.length,
